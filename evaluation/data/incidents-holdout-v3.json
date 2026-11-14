@@ -1,0 +1,196 @@
+[
+  {
+    "id": "payment-webhook-signature-bypass",
+    "input": {
+      "title": "El webhook de pagos acepta peticiones sin firma",
+      "description": "El endpoint de webhooks procesa pagos aunque la cabecera de firma no venga o sea inválida, así que cualquiera puede simular un pago confirmado.",
+      "steps_to_reproduce": "Enviar un POST al webhook sin la cabecera de firma y comprobar que el pedido queda como pagado.",
+      "environment": "Producción",
+      "components": ["payments", "backend"]
+    },
+    "expected": {
+      "category": "bug",
+      "severity": "critical",
+      "priority": "urgent",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "checkout-fails-after-deploy",
+    "input": {
+      "title": "El checkout devuelve error 500 desde el último despliegue",
+      "description": "Desde el último despliegue, al pulsar Pagar se devuelve un error HTTP 500 a todos los clientes y no se completa ningún pedido.",
+      "steps_to_reproduce": "Añadir un producto al carrito, ir al checkout y pulsar Pagar.",
+      "environment": "Producción",
+      "components": ["checkout", "payments", "backend"]
+    },
+    "expected": {
+      "category": "bug",
+      "severity": "high",
+      "priority": "urgent",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "avatar-upload-fails-png",
+    "input": {
+      "title": "No se puede subir un avatar en PNG",
+      "description": "Al subir una imagen PNG como avatar se muestra un error y no se guarda. Con JPG funciona correctamente.",
+      "steps_to_reproduce": "Abrir el perfil, elegir una imagen PNG y pulsar Subir.",
+      "environment": "Producción",
+      "components": ["profile", "storage"]
+    },
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "priority": "medium",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "export-button-does-nothing",
+    "input": {
+      "title": "El botón de exportar no hace nada",
+      "description": "El botón de exportar del listado de pedidos no hace nada. No sé cómo reproducirlo, lo vi una vez y no volvió a pasar.",
+      "components": ["orders"]
+    },
+    "expected": {
+      "category": "bug",
+      "severity": "medium",
+      "priority": "medium",
+      "missing_information": ["steps_to_reproduce", "environment"],
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "dashboard-loads-in-12-seconds",
+    "input": {
+      "title": "El dashboard tarda 12 segundos en cargar",
+      "description": "Desde ayer el dashboard tarda unos 12 segundos en cargar para todos los usuarios, antes cargaba en menos de un segundo.",
+      "steps_to_reproduce": "Iniciar sesión y abrir el dashboard.",
+      "environment": "Producción",
+      "components": ["dashboard", "backend"]
+    },
+    "expected": {
+      "category": "performance",
+      "severity": "high",
+      "priority": "high",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "reports-slow-no-metrics",
+    "input": {
+      "title": "Los informes van lentos",
+      "description": "Los informes van lentos desde hace unos días y algunos usuarios se quejan.",
+      "components": ["reports"]
+    },
+    "expected": {
+      "category": "performance",
+      "severity": "medium",
+      "priority": "medium",
+      "missing_information": ["latency_observed", "environment"],
+      "confidence": "medium"
+    }
+  },
+  {
+    "id": "stripe-key-missing-in-staging",
+    "input": {
+      "title": "Staging no procesa pagos por falta de la clave de Stripe",
+      "description": "El entorno de staging rechaza todos los pagos porque la variable de entorno con la clave de Stripe no está definida.",
+      "steps_to_reproduce": "Intentar pagar en staging y revisar los logs del servicio de pagos.",
+      "environment": "Staging",
+      "components": ["payments", "deployment"]
+    },
+    "expected": {
+      "category": "configuration",
+      "severity": "medium",
+      "priority": "high",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "api-docs-outdated-auth",
+    "input": {
+      "title": "La guía de la API documenta un método de autenticación obsoleto",
+      "description": "La guía de la API sigue indicando autenticación por query param, pero el servicio ahora exige un Bearer token.",
+      "components": ["documentation"]
+    },
+    "expected": {
+      "category": "documentation",
+      "severity": "low",
+      "priority": "medium",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "slack-notifications-request",
+    "input": {
+      "title": "Solicitud de notificaciones en Slack",
+      "description": "Se pide enviar un aviso a un canal de Slack cada vez que se crea una incidencia nueva.",
+      "components": ["notifications"]
+    },
+    "expected": {
+      "category": "feature",
+      "severity": "low",
+      "priority": "low",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "bulk-import-request-vague",
+    "input": {
+      "title": "Poder importar datos de otra forma",
+      "description": "Estaría bien poder importar datos de otra forma, ahora mismo es incómodo.",
+      "components": ["imports"]
+    },
+    "expected": {
+      "category": "feature",
+      "severity": "low",
+      "priority": "low",
+      "missing_information": ["expected_behavior"],
+      "confidence": "medium"
+    }
+  },
+  {
+    "id": "order-history-data-loss",
+    "input": {
+      "title": "Al editar la dirección se borran los pedidos del historial",
+      "description": "Al guardar un cambio en la dirección de envío se borran los pedidos anteriores del historial del cliente.",
+      "steps_to_reproduce": "Abrir un cliente con pedidos, editar la dirección de envío y guardar.",
+      "environment": "Producción",
+      "components": ["orders", "backend"]
+    },
+    "expected": {
+      "category": "bug",
+      "severity": "critical",
+      "priority": "urgent",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "mobile-app-crashes-on-settings",
+    "input": {
+      "title": "La app móvil se cierra al abrir Ajustes en Android 14",
+      "description": "La aplicación se cierra de forma inesperada al abrir la pantalla de Ajustes en dispositivos con Android 14.",
+      "steps_to_reproduce": "Abrir la app en un dispositivo con Android 14 y pulsar Ajustes.",
+      "environment": "Producción, Android 14",
+      "components": ["mobile", "settings"]
+    },
+    "expected": {
+      "category": "bug",
+      "severity": "critical",
+      "priority": "high",
+      "missing_information": [],
+      "confidence": "high"
+    }
+  }
+]

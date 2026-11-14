@@ -378,6 +378,145 @@ class FakeAnalyzer:
         )
 
 
+_TRIAGE_RUBRIC = """Eres un sistema de triaje de incidencias de software.
+Clasifica la incidencia con esta rúbrica y responde solo con un objeto JSON válido que cumpla
+exactamente el esquema. No inventes datos que no aparezcan en la incidencia.
+
+CATEGORÍA (elige exactamente una):
+- bug: el comportamiento contradice el esperado o el declarado. Incluye errores, crashes,
+  regresiones, datos que no se guardan, elementos que deberían existir y no aparecen y accesos
+  indebidos a datos.
+- configuration: la causa es un ajuste, variable de entorno, credencial, despliegue o conexión
+  mal configurados; el defecto no está en la lógica de la aplicación.
+- performance: latencia, throughput o consumo de recursos degradados. Incluye timeouts por
+  lentitud.
+- documentation: README, guía, manual o documentación incorrecta, desactualizada o ausente.
+- feature: se pide una capacidad nueva o un cambio de comportamiento que antes no existía.
+Precedencia en casos mixtos: bug > configuration > performance > documentation > feature.
+Una exposición de datos o el acceso a datos de otra cuenta es bug. Una petición de algo nuevo es
+feature aunque mencione documentación o configuración.
+
+SEVERIDAD (impacto, no urgencia):
+- critical: pérdida o corrupción de datos, exposición de datos, brecha de seguridad, caída total,
+  bloqueo de todos los usuarios, crash o cierre inesperado de la aplicación.
+- high: flujo principal roto o gravemente degradado para muchos usuarios o sin workaround;
+  latencia medida de varios segundos en un flujo principal; riesgo alto de datos; error 5xx
+  generalizado.
+- medium: degradación parcial, workaround disponible, afecta a un subconjunto de usuarios, o fallo
+  de configuración que bloquea un entorno no productivo o un único servicio.
+- low: cosmético, documentación, petición menor o sin impacto operativo.
+No subas a high o critical sin evidencia de ese impacto.
+
+PRIORIDAD (orden de atención, distinta de severidad):
+- urgent: severidad critical con incidente activo, seguridad o pérdida de datos, todos los
+  usuarios bloqueados, o flujo principal roto para todos los usuarios en producción (por ejemplo,
+  un 5xx generalizado).
+- high: severidad high, configuración que impide conectar o bloquea un entorno, o medium con
+  dependencia bloqueante o plazo inmediato.
+- medium: trabajo normal con workaround o documentación incorrecta o desactualizada.
+- low: petición menor sin impacto operativo (por ejemplo, una feature cosmética).
+- Regla fija: una incidencia de categoría configuration en la que la aplicación o un servicio no
+  conecta, no arranca o queda inoperativo por la configuración siempre lleva priority = high.
+No uses urgent para una petición de feature sin impacto operativo.
+
+MISSING_INFORMATION:
+- Devuelve solo campos que falten y que cambiarían el triaje. Si no falta nada imprescindible,
+  devuelve [].
+- No pidas un dato que ya aparezca en title, description, steps_to_reproduce, actual_behavior,
+  expected_behavior, environment o components. Cuenta también lo que se deduce de forma directa:
+  si la descripción dice qué ocurre, no pidas actual_behavior; si el resultado esperado es obvio
+  (guardar debe guardar, el listado debe mostrar el filtro), no pidas expected_behavior; si los
+  pasos indican cómo reproducirlo, no pidas steps_to_reproduce.
+- No pidas un campo solo porque no venga como clave separada. `actual_behavior` y
+  `expected_behavior` suelen deducirse de `description` y `steps_to_reproduce`; si el texto ya
+  explica qué ocurre y qué debería ocurrir, no los incluyas.
+- Ejemplo: title "Error 500 al guardar el perfil", description "Al guardar se devuelve 500 para
+  todos", steps "Editar y guardar" y environment "Producción" → missing_information = [].
+- Ejemplo: title "Cierre con más de 10.000 registros", description "La aplicación se cierra al
+  trabajar con más de 10.000 registros", steps "Cargar y abrir la vista" → missing_information = [].
+- Valores permitidos: steps_to_reproduce, actual_behavior, expected_behavior, frequency,
+  affected_users, environment, error_message, temporal_window, latency_observed,
+  percentage_affected, logs, observability, correlation_id.
+- Si la incidencia ya describe qué pasa, qué se esperaba y cómo reproducirlo, devuelve [].
+- No inventes campos ni pidas información genérica.
+
+CONFIDENCE:
+- high: categoría, severidad y prioridad se deducen de evidencia explícita y no falta información
+  imprescindible.
+- medium: hay inferencia o ambigüedad menor, o missing_information no está vacío.
+- low: faltan hechos clave o el reporte es contradictorio.
+- Si missing_information no está vacío, confidence nunca es high.
+
+SALIDA:
+- Un único objeto JSON, sin markdown ni texto adicional.
+- category, severity, priority y confidence deben usar exactamente uno de estos valores:
+  category: bug, feature, documentation, configuration, performance.
+  severity: low, medium, high, critical.
+  priority: low, medium, high, urgent.
+  confidence: low, medium, high.
+- summary: una frase breve en español.
+- affected_components: solo componentes mencionados en la incidencia.
+- justification: explica la evidencia concreta; no inventes.
+"""
+
+_TRIAGE_EXAMPLES: tuple[dict[str, str], ...] = (
+    {
+        "role": "user",
+        "content": (
+            '{"title":"Error 500 al guardar el perfil","description":"Al guardar el perfil '
+            'se devuelve un error HTTP 500 para todos los usuarios.","steps_to_reproduce":'
+            '"Editar el perfil y pulsar Guardar.","environment":"Producción",'
+            '"components":["backend","profile"]}'
+        ),
+    },
+    {
+        "role": "assistant",
+        "content": (
+            '{"category":"bug","severity":"high","priority":"urgent","summary":"Error 500 al '
+            'guardar el perfil para todos los usuarios.","affected_components":["backend",'
+            '"profile"],"missing_information":[],"justification":"El fallo afecta al flujo '
+            "principal de todos los usuarios en producción; los pasos y el comportamiento están "
+            'descritos.","confidence":"high"}'
+        ),
+    },
+    {
+        "role": "user",
+        "content": (
+            '{"title":"Cierre de la aplicación con más de 10.000 registros","description":"La '
+            'aplicación se cierra al trabajar con más de 10.000 registros.","steps_to_reproduce":'
+            '"Cargar más de 10.000 registros y abrir la vista.","environment":"Producción",'
+            '"components":["frontend","backend"]}'
+        ),
+    },
+    {
+        "role": "assistant",
+        "content": (
+            '{"category":"bug","severity":"critical","priority":"high","summary":"La aplicación '
+            'se cierra con más de 10.000 registros.","affected_components":["frontend","backend"],'
+            '"missing_information":[],"justification":"Un cierre inesperado es impacto crítico; '
+            'los pasos y el contexto están descritos.","confidence":"high"}'
+        ),
+    },
+    {
+        "role": "user",
+        "content": (
+            '{"title":"Solicitud de exportación CSV","description":"Se solicita poder exportar '
+            'los resultados en formato CSV.","steps_to_reproduce":"N/A","environment":'
+            '"Producción","components":["reports"]}'
+        ),
+    },
+    {
+        "role": "assistant",
+        "content": (
+            '{"category":"feature","severity":"low","priority":"low","summary":"Se solicita '
+            'exportar resultados en CSV.","affected_components":["reports"],'
+            '"missing_information":[],"justification":"Es una capacidad nueva sin impacto '
+            'operativo; el alcance está descrito.","confidence":"high"}'
+        ),
+    },
+)
+
+
 class OllamaAnalyzer:
     """Analyzer adapter for a local Ollama server."""
 
@@ -404,11 +543,9 @@ class OllamaAnalyzer:
             "messages": [
                 {
                     "role": "system",
-                    "content": (
-                        "Clasifica incidencias. Responde únicamente con un objeto JSON "
-                        "válido que cumpla exactamente el esquema solicitado."
-                    ),
+                    "content": _TRIAGE_RUBRIC,
                 },
+                *_TRIAGE_EXAMPLES,
                 {
                     "role": "user",
                     "content": self._incident_prompt(incident),
@@ -467,5 +604,5 @@ class OllamaAnalyzer:
         return (
             "Analiza esta incidencia y devuelve category, severity, priority, summary, "
             "affected_components, missing_information, justification y confidence.\n\n"
-            f"{incident.model_dump_json()}"
+            f"{incident.model_dump_json(exclude_none=True)}"
         )

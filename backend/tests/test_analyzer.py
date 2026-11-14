@@ -60,6 +60,37 @@ def test_ollama_analyzer_parses_structured_result() -> None:
     assert result.confidence == "high"
 
 
+def test_ollama_analyzer_sends_rubric_and_examples() -> None:
+    captured: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured.update(json.loads(request.read()))
+        return httpx.Response(200, json=valid_ollama_response())
+
+    analyzer = OllamaAnalyzer(
+        base_url="http://ollama.test",
+        client=make_client(handler),
+    )
+
+    analyzer.analyze(incident())
+
+    messages = captured["messages"]
+    assert isinstance(messages, list)
+    assert messages[0]["role"] == "system"
+    assert "SEVERIDAD" in messages[0]["content"]
+    assert "missing_information" in messages[0]["content"]
+    assert [message["role"] for message in messages[1:-1]] == [
+        "user",
+        "assistant",
+        "user",
+        "assistant",
+        "user",
+        "assistant",
+    ]
+    assert messages[-1]["role"] == "user"
+    assert "null" not in messages[-1]["content"]
+
+
 def ollama_response_with(confidence: str, missing_information: list[str]) -> dict:
     content = {
         "category": "bug",
