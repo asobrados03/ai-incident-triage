@@ -1,0 +1,40 @@
+Resumen de evaluación (fake)
+Casos: 12 | Válidos: 12 | Errores: 0
+Accuracy: category=0.833 severity=0.583 priority=0.333 missing=0.583 confidence=0.583
+Macro-F1: category=0.867 severity=0.592 priority=0.319
+Calibración de confianza (nivel -> aciertos/casos):
+  low: 0/2 (0.000)
+  medium: 0/5 (0.000)
+  high: 1/5 (0.200)
+Errores por categoría esperada: bug=5, configuration=1, documentation=1, feature=2, performance=2
+Confusiones category: feature->bug=1, bug->feature=1
+Confusiones severity: critical->medium=2, medium->low=1, medium->high=1
+Confusiones priority: urgent->medium=2, urgent->high=1, medium->low=1
+Resumen de evaluación (ollama)
+Casos: 12 | Válidos: 12 | Errores: 0
+Accuracy: category=1.000 severity=0.833 priority=0.833 missing=0.750 confidence=0.833
+Macro-F1: category=1.000 severity=0.792 priority=0.829
+Calibración de confianza (nivel -> aciertos/casos):
+  low: 0/0 (0.000)
+  medium: 0/2 (0.000)
+  high: 6/10 (0.600)
+Errores por categoría esperada: bug=3, documentation=1, feature=1, performance=1
+Confusiones severity: critical->high=2
+Confusiones priority: urgent->high=1, medium->low=1
+Comparación fake -> ollama
+Casos: 12 | Mejoras: 6 | Empeoramientos: 1 | Cambios: 4 | Sin cambios: 1
+Métricas (baseline -> candidato, delta):
+  category: 0.833 -> 1.000 (+0.167)
+  severity: 0.583 -> 0.833 (+0.250)
+  priority: 0.333 -> 0.833 (+0.500)
+  missing: 0.583 -> 0.750 (+0.167)
+  confidence: 0.583 -> 0.833 (+0.250)
+  macro-F1 category: 0.867 -> 1.000 (+0.133)
+  macro-F1 severity: 0.592 -> 0.792 (+0.200)
+  macro-F1 priority: 0.319 -> 0.829 (+0.509)
+  latency p50: 0.14 -> 36663.25 ms (+36663.12)
+  latency p95: 1.05 -> 43452.97 ms (+43451.92)
+  errors: 0 -> 0 (+0)
+Mejoran: payment-webhook-signature-bypass, checkout-fails-after-deploy, avatar-upload-fails-png, dashboard-loads-in-12-seconds, stripe-key-missing-in-staging, slack-notifications-request
+Empeoran: mobile-app-crashes-on-settings
+Cambian sin pasar a correcto: export-button-does-nothing, api-docs-outdated-auth, bulk-import-request-vague, order-history-data-loss

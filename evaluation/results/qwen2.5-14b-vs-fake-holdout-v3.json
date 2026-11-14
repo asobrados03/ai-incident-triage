@@ -1,0 +1,1060 @@
+{
+  "baseline": {
+    "backend": "fake",
+    "metrics": {
+      "total": 12,
+      "valid_responses": 12,
+      "category_accuracy": 0.8333333333333334,
+      "severity_accuracy": 0.5833333333333334,
+      "priority_accuracy": 0.3333333333333333,
+      "missing_information_accuracy": 0.5833333333333334,
+      "confidence_accuracy": 0.5833333333333334,
+      "errors": 0,
+      "error_rate": 0.0,
+      "latency_ms_total": 3.585499998735031,
+      "latency_ms_average": 0.2987916665612526,
+      "latency_ms_p50": 0.13719999878958333,
+      "latency_ms_p95": 1.05150999916077,
+      "category_macro_f1": 0.8666666666666666,
+      "severity_macro_f1": 0.5916666666666667,
+      "priority_macro_f1": 0.3194444444444444,
+      "missing_information_precision": 0.2857142857142857,
+      "missing_information_recall": 0.4,
+      "missing_information_f1": 0.3333333333333333,
+      "per_class": {
+        "category": {
+          "bug": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1": 0.8333333333333334,
+            "support": 6
+          },
+          "feature": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          },
+          "documentation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "configuration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "performance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          }
+        },
+        "severity": {
+          "low": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "medium": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 4
+          },
+          "high": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "critical": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4,
+            "support": 3
+          }
+        },
+        "priority": {
+          "low": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          },
+          "medium": {
+            "precision": 0.4,
+            "recall": 0.5,
+            "f1": 0.4444444444444445,
+            "support": 4
+          },
+          "high": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333,
+            "support": 3
+          },
+          "urgent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          }
+        },
+        "confidence": {
+          "low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "medium": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285715,
+            "support": 2
+          },
+          "high": {
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "f1": 0.7142857142857143,
+            "support": 9
+          }
+        }
+      },
+      "confusion_matrix": {
+        "category": {
+          "bug": {
+            "bug": 5,
+            "feature": 1,
+            "documentation": 0,
+            "configuration": 0,
+            "performance": 0
+          },
+          "feature": {
+            "bug": 1,
+            "feature": 1,
+            "documentation": 0,
+            "configuration": 0,
+            "performance": 0
+          },
+          "documentation": {
+            "bug": 0,
+            "feature": 0,
+            "documentation": 1,
+            "configuration": 0,
+            "performance": 0
+          },
+          "configuration": {
+            "bug": 0,
+            "feature": 0,
+            "documentation": 0,
+            "configuration": 1,
+            "performance": 0
+          },
+          "performance": {
+            "bug": 0,
+            "feature": 0,
+            "documentation": 0,
+            "configuration": 0,
+            "performance": 2
+          }
+        },
+        "severity": {
+          "low": {
+            "low": 2,
+            "medium": 0,
+            "high": 0,
+            "critical": 1
+          },
+          "medium": {
+            "low": 1,
+            "medium": 2,
+            "high": 1,
+            "critical": 0
+          },
+          "high": {
+            "low": 0,
+            "medium": 0,
+            "high": 2,
+            "critical": 0
+          },
+          "critical": {
+            "low": 0,
+            "medium": 2,
+            "high": 0,
+            "critical": 1
+          }
+        },
+        "priority": {
+          "low": {
+            "low": 1,
+            "medium": 0,
+            "high": 0,
+            "urgent": 1
+          },
+          "medium": {
+            "low": 1,
+            "medium": 2,
+            "high": 1,
+            "urgent": 0
+          },
+          "high": {
+            "low": 0,
+            "medium": 1,
+            "high": 1,
+            "urgent": 1
+          },
+          "urgent": {
+            "low": 0,
+            "medium": 2,
+            "high": 1,
+            "urgent": 0
+          }
+        },
+        "confidence": {
+          "low": {
+            "low": 0,
+            "medium": 1,
+            "high": 0
+          },
+          "medium": {
+            "low": 0,
+            "medium": 2,
+            "high": 0
+          },
+          "high": {
+            "low": 2,
+            "medium": 2,
+            "high": 5
+          }
+        }
+      },
+      "confidence_calibration": {
+        "low": {
+          "cases": 2,
+          "fully_correct": 0,
+          "accuracy": 0.0
+        },
+        "medium": {
+          "cases": 5,
+          "fully_correct": 0,
+          "accuracy": 0.0
+        },
+        "high": {
+          "cases": 5,
+          "fully_correct": 1,
+          "accuracy": 0.2
+        }
+      },
+      "errors_by_category": {
+        "bug": 5,
+        "performance": 2,
+        "configuration": 1,
+        "documentation": 1,
+        "feature": 2
+      }
+    }
+  },
+  "candidate": {
+    "backend": "ollama",
+    "metrics": {
+      "total": 12,
+      "valid_responses": 12,
+      "category_accuracy": 1.0,
+      "severity_accuracy": 0.8333333333333334,
+      "priority_accuracy": 0.8333333333333334,
+      "missing_information_accuracy": 0.75,
+      "confidence_accuracy": 0.8333333333333334,
+      "errors": 0,
+      "error_rate": 0.0,
+      "latency_ms_total": 435836.49460000015,
+      "latency_ms_average": 36319.70788333334,
+      "latency_ms_p50": 36663.25485000016,
+      "latency_ms_p95": 43452.967955000524,
+      "category_macro_f1": 1.0,
+      "severity_macro_f1": 0.7916666666666666,
+      "priority_macro_f1": 0.8285714285714285,
+      "missing_information_precision": 0.4,
+      "missing_information_recall": 0.4,
+      "missing_information_f1": 0.4000000000000001,
+      "per_class": {
+        "category": {
+          "bug": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "feature": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "documentation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "configuration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "performance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          }
+        },
+        "severity": {
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "medium": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "high": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "critical": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 3
+          }
+        },
+        "priority": {
+          "low": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "medium": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 4
+          },
+          "high": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "support": 3
+          },
+          "urgent": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          }
+        },
+        "confidence": {
+          "low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "medium": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          },
+          "high": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526316,
+            "support": 9
+          }
+        }
+      },
+      "confusion_matrix": {
+        "category": {
+          "bug": {
+            "bug": 6,
+            "feature": 0,
+            "documentation": 0,
+            "configuration": 0,
+            "performance": 0
+          },
+          "feature": {
+            "bug": 0,
+            "feature": 2,
+            "documentation": 0,
+            "configuration": 0,
+            "performance": 0
+          },
+          "documentation": {
+            "bug": 0,
+            "feature": 0,
+            "documentation": 1,
+            "configuration": 0,
+            "performance": 0
+          },
+          "configuration": {
+            "bug": 0,
+            "feature": 0,
+            "documentation": 0,
+            "configuration": 1,
+            "performance": 0
+          },
+          "performance": {
+            "bug": 0,
+            "feature": 0,
+            "documentation": 0,
+            "configuration": 0,
+            "performance": 2
+          }
+        },
+        "severity": {
+          "low": {
+            "low": 3,
+            "medium": 0,
+            "high": 0,
+            "critical": 0
+          },
+          "medium": {
+            "low": 0,
+            "medium": 4,
+            "high": 0,
+            "critical": 0
+          },
+          "high": {
+            "low": 0,
+            "medium": 0,
+            "high": 2,
+            "critical": 0
+          },
+          "critical": {
+            "low": 0,
+            "medium": 0,
+            "high": 2,
+            "critical": 1
+          }
+        },
+        "priority": {
+          "low": {
+            "low": 2,
+            "medium": 0,
+            "high": 0,
+            "urgent": 0
+          },
+          "medium": {
+            "low": 1,
+            "medium": 3,
+            "high": 0,
+            "urgent": 0
+          },
+          "high": {
+            "low": 0,
+            "medium": 0,
+            "high": 3,
+            "urgent": 0
+          },
+          "urgent": {
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "urgent": 2
+          }
+        },
+        "confidence": {
+          "low": {
+            "low": 0,
+            "medium": 1,
+            "high": 0
+          },
+          "medium": {
+            "low": 0,
+            "medium": 1,
+            "high": 1
+          },
+          "high": {
+            "low": 0,
+            "medium": 0,
+            "high": 9
+          }
+        }
+      },
+      "confidence_calibration": {
+        "low": {
+          "cases": 0,
+          "fully_correct": 0,
+          "accuracy": 0.0
+        },
+        "medium": {
+          "cases": 2,
+          "fully_correct": 0,
+          "accuracy": 0.0
+        },
+        "high": {
+          "cases": 10,
+          "fully_correct": 6,
+          "accuracy": 0.6
+        }
+      },
+      "errors_by_category": {
+        "bug": 3,
+        "performance": 1,
+        "documentation": 1,
+        "feature": 1
+      }
+    }
+  },
+  "deltas": {
+    "category_accuracy": 0.16666666666666663,
+    "severity_accuracy": 0.25,
+    "priority_accuracy": 0.5,
+    "missing_information_accuracy": 0.16666666666666663,
+    "confidence_accuracy": 0.25,
+    "category_macro_f1": 0.13333333333333341,
+    "severity_macro_f1": 0.19999999999999996,
+    "priority_macro_f1": 0.5091269841269841,
+    "latency_ms_p50": 36663.11765000137,
+    "latency_ms_p95": 43451.91644500136,
+    "error_rate": 0.0
+  },
+  "cases": {
+    "improved": [
+      "payment-webhook-signature-bypass",
+      "checkout-fails-after-deploy",
+      "avatar-upload-fails-png",
+      "dashboard-loads-in-12-seconds",
+      "stripe-key-missing-in-staging",
+      "slack-notifications-request"
+    ],
+    "worsened": [
+      "mobile-app-crashes-on-settings"
+    ],
+    "changed": [
+      "export-button-does-nothing",
+      "api-docs-outdated-auth",
+      "bulk-import-request-vague",
+      "order-history-data-loss"
+    ],
+    "unchanged": [
+      "reports-slow-no-metrics"
+    ],
+    "detail": {
+      "payment-webhook-signature-bypass": {
+        "expected": {
+          "category": "bug",
+          "severity": "critical",
+          "priority": "urgent",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "low"
+          },
+          "mismatches": [
+            "severity",
+            "priority",
+            "confidence"
+          ],
+          "latency_ms": 2.0809999987250194,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 45983.80610000095,
+          "error": null
+        }
+      },
+      "checkout-fails-after-deploy": {
+        "expected": {
+          "category": "bug",
+          "severity": "high",
+          "priority": "urgent",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "priority"
+          ],
+          "latency_ms": 0.17020000086631626,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 41382.28220000019,
+          "error": null
+        }
+      },
+      "avatar-upload-fails-png": {
+        "expected": {
+          "category": "bug",
+          "severity": "medium",
+          "priority": "medium",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 0.13299999773153104,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 37981.15820000021,
+          "error": null
+        }
+      },
+      "export-button-does-nothing": {
+        "expected": {
+          "category": "bug",
+          "severity": "medium",
+          "priority": "medium",
+          "missing_information": [
+            "steps_to_reproduce",
+            "environment"
+          ],
+          "confidence": "low"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [
+              "environment"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "category",
+            "severity",
+            "priority",
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 0.14139999984763563,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "frequency",
+              "steps_to_reproduce"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 38948.65299999947,
+          "error": null
+        }
+      },
+      "dashboard-loads-in-12-seconds": {
+        "expected": {
+          "category": "performance",
+          "severity": "high",
+          "priority": "high",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "priority"
+          ],
+          "latency_ms": 0.13270000272314064,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 31416.84560000067,
+          "error": null
+        }
+      },
+      "reports-slow-no-metrics": {
+        "expected": {
+          "category": "performance",
+          "severity": "medium",
+          "priority": "medium",
+          "missing_information": [
+            "latency_observed",
+            "environment"
+          ],
+          "confidence": "medium"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "environment",
+              "steps_to_reproduce"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information"
+          ],
+          "latency_ms": 0.09639999916544184,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "affected_users",
+              "frequency",
+              "latency_observed"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information"
+          ],
+          "latency_ms": 33578.370299997914,
+          "error": null
+        }
+      },
+      "stripe-key-missing-in-staging": {
+        "expected": {
+          "category": "configuration",
+          "severity": "medium",
+          "priority": "high",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "priority"
+          ],
+          "latency_ms": 0.2091999995172955,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 37949.62659999874,
+          "error": null
+        }
+      },
+      "api-docs-outdated-auth": {
+        "expected": {
+          "category": "documentation",
+          "severity": "low",
+          "priority": "medium",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "documentation",
+            "severity": "low",
+            "priority": "medium",
+            "missing_information": [
+              "environment"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 0.14689999807160348,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "documentation",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "priority"
+          ],
+          "latency_ms": 34663.14290000082,
+          "error": null
+        }
+      },
+      "slack-notifications-request": {
+        "expected": {
+          "category": "feature",
+          "severity": "low",
+          "priority": "low",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [
+              "environment"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 0.1109000004362315,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 27634.553399999277,
+          "error": null
+        }
+      },
+      "bulk-import-request-vague": {
+        "expected": {
+          "category": "feature",
+          "severity": "low",
+          "priority": "low",
+          "missing_information": [
+            "expected_behavior"
+          ],
+          "confidence": "medium"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [
+              "environment",
+              "steps_to_reproduce"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "category",
+            "severity",
+            "priority",
+            "missing_information"
+          ],
+          "latency_ms": 0.09209999916492961,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 30781.56300000046,
+          "error": null
+        }
+      },
+      "order-history-data-loss": {
+        "expected": {
+          "category": "bug",
+          "severity": "critical",
+          "priority": "urgent",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "low"
+          },
+          "mismatches": [
+            "severity",
+            "priority",
+            "confidence"
+          ],
+          "latency_ms": 0.14210000153980218,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 35376.88310000158,
+          "error": null
+        }
+      },
+      "mobile-app-crashes-on-settings": {
+        "expected": {
+          "category": "bug",
+          "severity": "critical",
+          "priority": "high",
+          "missing_information": [],
+          "confidence": "high"
+        },
+        "baseline": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 0.12960000094608404,
+          "error": null
+        },
+        "candidate": {
+          "valid": true,
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 40139.61019999988,
+          "error": null
+        }
+      }
+    }
+  }
+}

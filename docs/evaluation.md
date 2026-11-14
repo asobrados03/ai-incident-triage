@@ -19,6 +19,8 @@ Hay varios conjuntos con propósitos distintos:
   (“documento” interpretado como documentación, guías que mencionan configuración). Se conserva como regresión.
 - `evaluation/data/incidents-holdout-v2.json`: 12 casos escritos después de los cambios y ejecutados una sola vez. Es la
   referencia más honesta de generalización de esta iteración.
+- `evaluation/data/incidents-holdout-v3.json`: 12 casos escritos y etiquetados con la rúbrica final, commiteados antes de
+  ejecutarse. Es la validación ciega del prompt con rúbrica; no se usó para ajustarlo.
 
 `load_dataset` valida el fichero antes de puntuar: rechaza arrays vacíos, IDs duplicados y etiquetas que no tengan
 exactamente las cinco claves `category`, `severity`, `priority`, `missing_information` y `confidence`, con enums válidos
@@ -55,6 +57,7 @@ produce:
 | Holdout original (ya no es referencia ciega) | 12 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0 |
 | Regresión | 12 | 1.000 | 0.917 | 1.000 | 1.000 | 1.000 | 0 |
 | Holdout v2 (post-cambios) | 12 | 1.000 | 0.917 | 0.917 | 1.000 | 0.917 | 0 |
+| Holdout v3 (ciego, con rúbrica en Ollama) | 12 | 0.833 | 0.583 | 0.333 | 0.583 | 0.583 | 0 |
 
 ## Métricas del JSON
 
@@ -233,6 +236,104 @@ La lectura es que subir de 4B a 14B no arregla el problema principal: falta una 
 `missing_information` y `confidence`. El 14b solo mejora prioridad, empata en categoría y severidad, y empeora missing y
 confianza, con el doble de latencia. No hay datos para promoverlo a backend por defecto.
 
+## Rúbrica del prompt y validación en desarrollo
+
+El fallo diagnóstico del apartado anterior no era el tamaño del modelo, sino que el prompt mínimo no definía el
+contrato. `OllamaAnalyzer` envía ahora un mensaje de sistema con una rúbrica explícita:
+
+- Definición y precedencia de las cinco categorías.
+- Política de severidad por impacto y de prioridad por urgencia, con reglas separadas.
+- Lista cerrada de campos válidos para `missing_information` y la regla de no pedir datos ya descritos.
+- Calibración de `confidence`, incluida la restricción de no devolver `high` si falta información.
+- Tres pares de ejemplos few-shot sacados de `incidents.json`, nunca del holdout.
+
+La incidencia se serializa con `exclude_none=True` para que los campos opcionales ausentes no aparezcan como `null` y el
+modelo no los interprete como información que falta. No hay post-procesado que rellene campos: el único ajuste posterior
+es bajar `confidence` a `medium` si el modelo devuelve `high` con `missing_information` no vacío.
+
+Se hicieron dos iteraciones sobre los 28 casos de desarrollo, con `qwen2.5:14b`:
+
+| Iteración | Category | Severity | Priority | Missing info | Confidence | Casos completos | p50 | p95 | Errores |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1. Rúbrica | 1.000 | 0.964 | 0.679 | 0.964 | 0.857 | 14/28 | 34 988 ms | 41 515 ms | 0 |
+| 2. Rúbrica ajustada | 1.000 | 0.929 | 0.929 | 0.964 | 0.857 | 21/28 | 34 650 ms | 40 872 ms | 0 |
+
+La primera iteración ya arregló los dos fallos que el prompt mínimo no cubría: `missing_information` pasó de `0.000` a
+`0.964` y la categoría quedó en `1.000`. La segunda corrigió tres reglas que el dataset de desarrollo etiqueta de forma
+consistente: documentación es prioridad `medium`, una configuración que impide conectar es prioridad `high` y una
+latencia medida de varios segundos es severidad `high`. Prioridad subió de `0.679` a `0.929` y los casos completos de
+14 a 21.
+
+Los siete desacuerdos que quedan en desarrollo son:
+
+- `occasional-incident-creation-latency`: el esperado usa las etiquetas en español que genera `FakeAnalyzer`
+  (`latencia observada`, `logs o métricas disponibles`); el modelo devuelve las claves canónicas en inglés. El concepto
+  coincide, pero la comparación es exacta por conjunto, así que cuenta como fallo. Es una limitación de etiquetado del
+  dataset, no del prompt.
+- `login-500-all-users`: el modelo sube un 5xx generalizado a severidad `critical`; la etiqueta esperada es `high`.
+- `cross-account-data-leak`: el modelo baja una exposición de datos a `high`; la etiqueta esperada es `critical`.
+- `corrupt-export-files`, `editor-changes-not-saved` y `reports-slow-on-mondays`: el modelo devuelve `confidence=high`
+  donde el esperado es `medium`. En los tres el texto es razonablemente explícito, así que el `medium` esperado refleja
+  la incertidumbre interna del baseline, no una ambigüedad del reporte.
+- `outdated-documentation-example`: prioridad `low` frente a `medium`, un residuo de la regla de documentación.
+
+Estas métricas de desarrollo son optimistas por construcción: el prompt se ajustó con ese conjunto. La validación
+honesta es el holdout v3, ejecutado una sola vez después de congelar la rúbrica y commitear el dataset.
+
+## Validación ciega en holdout v3
+
+Ejecutada el 14 de noviembre de 2026 sobre `evaluation/data/incidents-holdout-v3.json` (12 casos), con
+`qwen2.5:14b`, la rúbrica congelada y el dataset commiteado antes de la ejecución. Una sola pasada, 12/12 casos
+válidos, 0 errores y el equipo despierto con la suspensión bloqueada.
+
+| Backend | Category | Severity | Priority | Missing info | Confidence | Macro-F1 cat / sev / prio | p50 | p95 | Errores | Casos completos |
+|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| `fake` | 0.833 | 0.583 | 0.333 | 0.583 | 0.583 | 0.867 / 0.592 / 0.319 | 0.14 ms | 1.05 ms | 0 | 1/12 |
+| `ollama` | 1.000 | 0.833 | 0.833 | 0.750 | 0.833 | 1.000 / 0.792 / 0.829 | 36 663.25 ms | 43 452.97 ms | 0 | 6/12 |
+
+Deltas de Ollama respecto al fake: category `+0.167`, severity `+0.250`, priority `+0.500`, missing `+0.167`,
+confidence `+0.250`; macro-F1 `+0.133 / +0.200 / +0.509`; p50 `+36 663.12 ms`; p95 `+43 451.92 ms`. De los 12 casos,
+Ollama mejora 6, empeora 1, cambia otros 4 sin llegar a acertarlos completos y mantiene 1.
+
+| Caso | Esperado (cat / sev / prio) | Fake | Ollama | Fallos de Ollama |
+|---|---|---|---|---|
+| `payment-webhook-signature-bypass` | bug / critical / urgent | bug / medium / medium | bug / critical / urgent | — |
+| `checkout-fails-after-deploy` | bug / high / urgent | bug / high / high | bug / high / urgent | — |
+| `avatar-upload-fails-png` | bug / medium / medium | bug / high / high | bug / medium / medium | — |
+| `export-button-does-nothing` | bug / medium / medium | feature / low / low | bug / medium / medium | missing_information, confidence |
+| `dashboard-loads-in-12-seconds` | performance / high / high | performance / high / urgent | performance / high / high | — |
+| `reports-slow-no-metrics` | performance / medium / medium | performance / medium / medium | performance / medium / medium | missing_information |
+| `stripe-key-missing-in-staging` | configuration / medium / high | configuration / medium / medium | configuration / medium / high | — |
+| `api-docs-outdated-auth` | documentation / low / medium | documentation / low / medium | documentation / low / low | priority |
+| `slack-notifications-request` | feature / low / low | feature / low / low | feature / low / low | — |
+| `bulk-import-request-vague` | feature / low / low | bug / critical / urgent | feature / low / low | missing_information, confidence |
+| `order-history-data-loss` | bug / critical / urgent | bug / medium / medium | bug / high / high | severity, priority |
+| `mobile-app-crashes-on-settings` | bug / critical / high | bug / critical / high | bug / high / high | severity |
+
+La categoría queda en `1.000`: la rúbrica resuelve las confusiones que el prompt mínimo tenía en v2. Prioridad sube de
+`0.333` a `0.833` y severidad de `0.583` a `0.833`. Los fallos restantes son de matiz, no de contrato:
+
+- **`missing_information` (0.750):** acierta el conjunto exacto en 9 de 12. En `export-button-does-nothing` devuelve
+  `frequency` en vez de `environment`; en `reports-slow-no-metrics` añade `affected_users` y `frequency`; en
+  `bulk-import-request-vague` devuelve `[]` cuando falta el alcance esperado. Sigue siendo el campo más frágil.
+- **Severidad:** infravalora una pérdida de datos (`order-history-data-loss` → `high`) y un crash limitado a Android 14
+  (`mobile-app-crashes-on-settings` → `high`). La rúbrica dice que ambos son `critical`, pero el modelo los trata como
+  impacto parcial por afectar a un subconjunto.
+- **Prioridad:** solo falla en esos dos casos y en la documentación (`api-docs-outdated-auth` → `low`).
+- **Confianza:** 10 de 12. Acierta `high` en 9 de 10; falla el `low` de `export-button-does-nothing`
+  (devuelve `medium`) y el `medium` de `bulk-import-request-vague` (devuelve `high`).
+- **Latencia:** p50 de 36.7 s, similar a la medición de v2. La rúbrica y los ejemplos no añaden coste apreciable.
+
+Hay que leer esta comparación con cautela. El holdout v3 se etiquetó con la misma política que define la rúbrica, así
+que mide adherencia al contrato, no una superioridad general del modelo. El fake aplica reglas léxicas y no cubre la
+política semántica completa: no reconoce una exposición de datos como `critical/urgent`, ni una petición vaga como
+`feature`, y por eso baja en v3. Además, el holdout es pequeño: un caso mueve la accuracy unos ocho puntos.
+
+La decisión es mantener `FakeAnalyzer` como backend por defecto. Con la rúbrica, Ollama ya supera al baseline en casos
+no vistos, pero 6/12 completos, un p50 de 37 s y los fallos de `missing_information` y severidad no justifican cambiar
+el default ni el contrato de despliegue. Promoverlo exigiría más datos, medir latencia en el hardware de destino y
+cerrar esos matices sin volver a ajustar sobre v3.
+
 ## Modelo utilizado y alcance de la comparación
 
 Se han medido dos modelos locales sobre el holdout v2, con el mismo prompt y el mismo equipo:
@@ -243,12 +344,15 @@ Se han medido dos modelos locales sobre el holdout v2, con el mismo prompt y el 
 No hay benchmark versionado de otros modelos, así que este documento no publica comparativas entre `qwen2.5:7b`,
 `deepseek-r1` ni similares: serían cifras sin artefacto reproducible. Tampoco se comparan los dos modelos como si
 fueran una benchmark controlada: son ejecuciones separadas y en fechas distintas. La del 14b se hizo con la suspensión
-del equipo bloqueada para que la latencia no incluyera tiempo de suspensión.
+del equipo bloqueada para que la latencia no incluyera tiempo de suspensión. La rúbrica se validó solo con el 14b en el
+holdout v3; no hay medición del 4b con la rúbrica, así que no se extrapola su resultado.
 
 `OLLAMA_MODEL` acepta cualquier etiqueta instalada en Ollama. El valor por defecto es `qwen2.5:14b`, que está medido,
-pero no supera al baseline ni al 4b en el holdout v2. Para reproducir cada artefacto hay que fijar `OLLAMA_MODEL` al
-modelo correspondiente. Cambiar de modelo no cambia el contrato de la API, pero cualquier comparación nueva debe
-ejecutarse y guardar su propio artefacto.
+pero no supera al baseline ni al 4b en el holdout v2 con el prompt mínimo. Con la rúbrica, el 14b supera al fake en el
+holdout v3 (6/12 casos completos frente a 1/12), aunque sigue sin justificar su promoción por latencia y por los fallos
+de `missing_information` y severidad. Para reproducir cada artefacto hay que fijar `OLLAMA_MODEL` al modelo
+correspondiente. Cambiar de modelo no cambia el contrato de la API, pero cualquier comparación nueva debe ejecutarse y
+guardar su propio artefacto.
 
 ## Regenerar los artefactos
 
@@ -273,6 +377,16 @@ python -m evaluation --backend fake --compare-with ollama `
   > evaluation/results/ollama-vs-fake-holdout-v2.json
 ```
 
+La validación ciega de la rúbrica se regenera con:
+
+```powershell
+$env:OLLAMA_MODEL = "qwen2.5:14b"
+python -m evaluation --backend fake --compare-with ollama `
+  --dataset evaluation/data/incidents-holdout-v3.json --summary `
+  2> evaluation/results/qwen2.5-14b-vs-fake-holdout-v3.txt `
+  > evaluation/results/qwen2.5-14b-vs-fake-holdout-v3.json
+```
+
 ## Limitaciones de la evaluación
 
 - **Calidad y cobertura del análisis:** la evaluación sigue basándose en conjuntos pequeños y etiquetados manualmente.
@@ -286,11 +400,11 @@ python -m evaluation --backend fake --compare-with ollama `
   regresiones, no por ajustar repetidamente el mismo holdout.
 - **Backend de análisis por defecto y trade-offs de Ollama:** `FakeAnalyzer` se mantiene como backend por defecto para
   garantizar tests instantáneos y desarrollo reproducible sin dependencias externas. Ollama es un adaptador opcional y
-  experimental: ni `qwen3.5:4b` ni `qwen2.5:14b` superan al baseline en el holdout v2. El 14b solo mejora prioridad,
-  empata en categoría y severidad, y empeora `missing_information` y confianza, con una mediana de 39.5 s por caso
-  frente a 19.2 s del 4b. La medición se hizo con la suspensión del equipo bloqueada; aun así, es una sola pasada y la
-  latencia depende de la carga del equipo. Promover Ollama exigiría definir una rúbrica de prompt y validarla en un
-  holdout nuevo; los datos actuales no lo justifican.
+  experimental. Con el prompt mínimo, ni `qwen3.5:4b` ni `qwen2.5:14b` superaban al baseline en el holdout v2. Con la
+  rúbrica explícita, el 14b acierta la categoría en 12/12 y supera al fake en el holdout v3 (6/12 completos frente a
+  1/12), pero sigue con 37 s de mediana por caso y falla `missing_information` y severidad en casos de pérdida de datos
+  o impacto parcial. Promoverlo exigiría más datos, medir latencia en el hardware de destino y cerrar esos matices sin
+  volver a ajustar sobre el holdout v3.
 - **Utilidad de la revisión humana:** `missing_information` se evalúa como conjunto y con micro-F1, pero una
   coincidencia de métricas no garantiza que las preguntas sean accionables. Conviene medir la utilidad de las preguntas,
   registrar feedback de las personas revisoras y recalibrar las propuestas a partir de las correcciones acumuladas.

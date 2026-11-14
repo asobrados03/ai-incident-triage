@@ -382,9 +382,11 @@ $env:OLLAMA_MODEL = "qwen2.5:14b"
 uvicorn backend.main:app --reload
 ```
 
-`OllamaAnalyzer` solicita JSON estructurado con temperatura cero, `think: false` y `num_predict: 512`; valida la
-respuesta contra `TriageResult`. Proveedor no disponible o respuesta inválida producen `502`; timeout produce `504`,
-sin fallback silencioso ni trazas en la respuesta. Los tests nunca llaman a Ollama.
+`OllamaAnalyzer` solicita JSON estructurado con temperatura cero, `think: false` y `num_predict: 512`; envía una
+rúbrica explícita de categoría, severidad, prioridad, `missing_information` y `confidence`, más tres ejemplos few-shot
+del conjunto de desarrollo, y valida la respuesta contra `TriageResult`. Proveedor no disponible o respuesta inválida
+producen `502`; timeout produce `504`, sin fallback silencioso ni trazas en la respuesta. Los tests nunca llaman a
+Ollama.
 
 ## Despliegue
 
