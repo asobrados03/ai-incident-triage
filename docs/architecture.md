@@ -65,6 +65,7 @@ flowchart LR
 - `backend/analyzers/core.py`: protocolo `IncidentAnalyzer`, `FakeAnalyzer` y adaptador `OllamaAnalyzer`.
 - `backend/api/schemas.py`: contratos Pydantic públicos.
 - `evaluation/runner.py`: evaluación offline independiente de FastAPI.
+- `evaluation/benchmark.py`: compara varios modelos de Ollama con las métricas del runner y añade tokens por segundo.
 
 La aplicación usa estas rutas por capas directamente; no se mantienen módulos fachada ni aliases de compatibilidad.
 

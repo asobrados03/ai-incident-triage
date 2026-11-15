@@ -1,0 +1,4 @@
+qwen2.5:3b: category=1.000 severity=0.500 priority=0.667 missing=0.750 confidence=0.833 complete=3/12 valid=12/12 cold=46146ms p50=12883ms p95=15835ms tps_p50=11.0 tps_p95=11.2
+qwen3:4b: category=1.000 severity=0.667 priority=0.833 missing=0.750 confidence=0.750 complete=4/12 valid=12/12 cold=74378ms p50=18063ms p95=22348ms tps_p50=7.2 tps_p95=7.4
+gemma3:4b: category=1.000 severity=0.333 priority=0.583 missing=0.667 confidence=0.667 complete=2/12 valid=12/12 cold=53138ms p50=10744ms p95=12521ms tps_p50=9.2 tps_p95=9.8
+qwen3.5:4b: category=1.000 severity=0.750 priority=0.750 missing=0.667 confidence=0.750 complete=4/12 valid=12/12 cold=62352ms p50=24624ms p95=27516ms tps_p50=8.4 tps_p95=8.9

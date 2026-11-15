@@ -1,0 +1,2313 @@
+{
+  "dataset": "evaluation\\data\\incidents-holdout-v3.json",
+  "warmup": true,
+  "models": {
+    "qwen2.5:3b": {
+      "model": "qwen2.5:3b",
+      "metrics": {
+        "total": 12,
+        "valid_responses": 12,
+        "category_accuracy": 1.0,
+        "severity_accuracy": 0.5,
+        "priority_accuracy": 0.6666666666666666,
+        "missing_information_accuracy": 0.75,
+        "confidence_accuracy": 0.8333333333333334,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms_total": 155906.35420000216,
+        "latency_ms_average": 12992.196183333514,
+        "latency_ms_p50": 12883.264600000075,
+        "latency_ms_p95": 15835.420935000457,
+        "category_macro_f1": 1.0,
+        "severity_macro_f1": 0.453968253968254,
+        "priority_macro_f1": 0.6892857142857143,
+        "missing_information_precision": 1.0,
+        "missing_information_recall": 0.2,
+        "missing_information_f1": 0.33333333333333337,
+        "per_class": {
+          "category": {
+            "bug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "feature": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "documentation": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "configuration": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "performance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "support": 3
+            },
+            "medium": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285715,
+              "support": 4
+            },
+            "high": {
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "f1": 0.4444444444444445,
+              "support": 2
+            },
+            "critical": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3
+            }
+          },
+          "priority": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 4
+            },
+            "high": {
+              "precision": 0.4,
+              "recall": 0.6666666666666666,
+              "f1": 0.5,
+              "support": 3
+            },
+            "urgent": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1": 0.4,
+              "support": 3
+            }
+          },
+          "confidence": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "medium": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.9,
+              "recall": 1.0,
+              "f1": 0.9473684210526316,
+              "support": 9
+            }
+          }
+        },
+        "confusion_matrix": {
+          "category": {
+            "bug": {
+              "bug": 6,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "feature": {
+              "bug": 0,
+              "feature": 2,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "documentation": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 1,
+              "configuration": 0,
+              "performance": 0
+            },
+            "configuration": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 1,
+              "performance": 0
+            },
+            "performance": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "low": 2,
+              "medium": 1,
+              "high": 0,
+              "critical": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 2,
+              "high": 2,
+              "critical": 0
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 2,
+              "critical": 0
+            },
+            "critical": {
+              "low": 0,
+              "medium": 0,
+              "high": 3,
+              "critical": 0
+            }
+          },
+          "priority": {
+            "low": {
+              "low": 2,
+              "medium": 0,
+              "high": 0,
+              "urgent": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 3,
+              "high": 1,
+              "urgent": 0
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 2,
+              "urgent": 1
+            },
+            "urgent": {
+              "low": 0,
+              "medium": 0,
+              "high": 2,
+              "urgent": 1
+            }
+          },
+          "confidence": {
+            "low": {
+              "low": 0,
+              "medium": 1,
+              "high": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 1,
+              "high": 1
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 9
+            }
+          }
+        },
+        "confidence_calibration": {
+          "low": {
+            "cases": 0,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "medium": {
+            "cases": 2,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "high": {
+            "cases": 10,
+            "fully_correct": 3,
+            "accuracy": 0.3
+          }
+        },
+        "errors_by_category": {
+          "bug": 5,
+          "performance": 1,
+          "configuration": 1,
+          "documentation": 1,
+          "feature": 1
+        }
+      },
+      "throughput": {
+        "tokens_per_second_p50": 10.979331958225824,
+        "tokens_per_second_p95": 11.176309627712254,
+        "tokens_per_second_mean": 10.785898950605587,
+        "measured_cases": 12
+      },
+      "cases": [
+        {
+          "id": "payment-webhook-signature-bypass",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 12167.046599999594,
+          "error": null,
+          "eval_count": 104,
+          "tokens_per_second": 11.12249146375517
+        },
+        {
+          "id": "checkout-fails-after-deploy",
+          "expected": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 13754.559900000459,
+          "error": null,
+          "eval_count": 122,
+          "tokens_per_second": 11.013727889602725
+        },
+        {
+          "id": "avatar-upload-fails-png",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 11575.510500000746,
+          "error": null,
+          "eval_count": 104,
+          "tokens_per_second": 11.200581740983962
+        },
+        {
+          "id": "export-button-does-nothing",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "steps_to_reproduce",
+              "environment"
+            ],
+            "confidence": "low"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "steps_to_reproduce"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 13963.487600000008,
+          "error": null,
+          "eval_count": 132,
+          "tokens_per_second": 11.156450625944494
+        },
+        {
+          "id": "dashboard-loads-in-12-seconds",
+          "expected": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 12446.220400001039,
+          "error": null,
+          "eval_count": 115,
+          "tokens_per_second": 11.121685846416868
+        },
+        {
+          "id": "reports-slow-no-metrics",
+          "expected": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "latency_observed",
+              "environment"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information"
+          ],
+          "latency_ms": 12558.447700001125,
+          "error": null,
+          "eval_count": 110,
+          "tokens_per_second": 10.049750834700328
+        },
+        {
+          "id": "stripe-key-missing-in-staging",
+          "expected": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "configuration",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 15160.311900001034,
+          "error": null,
+          "eval_count": 125,
+          "tokens_per_second": 10.010682599615702
+        },
+        {
+          "id": "api-docs-outdated-auth",
+          "expected": {
+            "category": "documentation",
+            "severity": "low",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "documentation",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 13208.081499999025,
+          "error": null,
+          "eval_count": 121,
+          "tokens_per_second": 10.944936026848923
+        },
+        {
+          "id": "slack-notifications-request",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 10070.924199999354,
+          "error": null,
+          "eval_count": 94,
+          "tokens_per_second": 11.079846561933024
+        },
+        {
+          "id": "bulk-import-request-vague",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [
+              "expected_behavior"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 9674.413099999583,
+          "error": null,
+          "eval_count": 86,
+          "tokens_per_second": 10.575063336636607
+        },
+        {
+          "id": "order-history-data-loss",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 14666.796600000453,
+          "error": null,
+          "eval_count": 128,
+          "tokens_per_second": 10.548293714601408
+        },
+        {
+          "id": "mobile-app-crashes-on-settings",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 16660.55419999975,
+          "error": null,
+          "eval_count": 146,
+          "tokens_per_second": 10.607276766227825
+        }
+      ],
+      "cold_start_ms": 46145.73989999917
+    },
+    "qwen3:4b": {
+      "model": "qwen3:4b",
+      "metrics": {
+        "total": 12,
+        "valid_responses": 12,
+        "category_accuracy": 1.0,
+        "severity_accuracy": 0.6666666666666666,
+        "priority_accuracy": 0.8333333333333334,
+        "missing_information_accuracy": 0.75,
+        "confidence_accuracy": 0.75,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms_total": 218146.9620000007,
+        "latency_ms_average": 18178.913500000057,
+        "latency_ms_p50": 18063.070650000554,
+        "latency_ms_p95": 22348.029725000193,
+        "category_macro_f1": 1.0,
+        "severity_macro_f1": 0.6541666666666667,
+        "priority_macro_f1": 0.8517857142857143,
+        "missing_information_precision": 1.0,
+        "missing_information_recall": 0.0,
+        "missing_information_f1": 0.0,
+        "per_class": {
+          "category": {
+            "bug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "feature": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "documentation": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "configuration": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "performance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "support": 3
+            },
+            "medium": {
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75,
+              "support": 4
+            },
+            "high": {
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "f1": 0.4,
+              "support": 2
+            },
+            "critical": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666,
+              "support": 3
+            }
+          },
+          "priority": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 4
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "support": 3
+            },
+            "urgent": {
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1": 0.7499999999999999,
+              "support": 3
+            }
+          },
+          "confidence": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "medium": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.8181818181818182,
+              "recall": 1.0,
+              "f1": 0.9,
+              "support": 9
+            }
+          }
+        },
+        "confusion_matrix": {
+          "category": {
+            "bug": {
+              "bug": 6,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "feature": {
+              "bug": 0,
+              "feature": 2,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "documentation": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 1,
+              "configuration": 0,
+              "performance": 0
+            },
+            "configuration": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 1,
+              "performance": 0
+            },
+            "performance": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "low": 2,
+              "medium": 1,
+              "high": 0,
+              "critical": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 3,
+              "high": 1,
+              "critical": 0
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 1
+            },
+            "critical": {
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 2
+            }
+          },
+          "priority": {
+            "low": {
+              "low": 2,
+              "medium": 0,
+              "high": 0,
+              "urgent": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 3,
+              "high": 0,
+              "urgent": 1
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 2,
+              "urgent": 1
+            },
+            "urgent": {
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "urgent": 3
+            }
+          },
+          "confidence": {
+            "low": {
+              "low": 0,
+              "medium": 1,
+              "high": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 0,
+              "high": 2
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 9
+            }
+          }
+        },
+        "confidence_calibration": {
+          "low": {
+            "cases": 0,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "medium": {
+            "cases": 1,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "high": {
+            "cases": 11,
+            "fully_correct": 4,
+            "accuracy": 0.36363636363636365
+          }
+        },
+        "errors_by_category": {
+          "bug": 5,
+          "performance": 1,
+          "documentation": 1,
+          "feature": 1
+        }
+      },
+      "throughput": {
+        "tokens_per_second_p50": 7.227879433759774,
+        "tokens_per_second_p95": 7.3560191883937645,
+        "tokens_per_second_mean": 7.236363257887997,
+        "measured_cases": 12
+      },
+      "cases": [
+        {
+          "id": "payment-webhook-signature-bypass",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 24721.510999999737,
+          "error": null,
+          "eval_count": 144,
+          "tokens_per_second": 7.113462944909441
+        },
+        {
+          "id": "checkout-fails-after-deploy",
+          "expected": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 20406.090500000573,
+          "error": null,
+          "eval_count": 120,
+          "tokens_per_second": 7.203825087044718
+        },
+        {
+          "id": "avatar-upload-fails-png",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 17445.38779999857,
+          "error": null,
+          "eval_count": 102,
+          "tokens_per_second": 7.240603772652708
+        },
+        {
+          "id": "export-button-does-nothing",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "steps_to_reproduce",
+              "environment"
+            ],
+            "confidence": "low"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 18953.311799999938,
+          "error": null,
+          "eval_count": 111,
+          "tokens_per_second": 7.261450080180147
+        },
+        {
+          "id": "dashboard-loads-in-12-seconds",
+          "expected": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 17668.78850000103,
+          "error": null,
+          "eval_count": 103,
+          "tokens_per_second": 7.18623870173272
+        },
+        {
+          "id": "reports-slow-no-metrics",
+          "expected": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "latency_observed",
+              "environment"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 15136.411800000133,
+          "error": null,
+          "eval_count": 93,
+          "tokens_per_second": 7.274191497080233
+        },
+        {
+          "id": "stripe-key-missing-in-staging",
+          "expected": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 18550.468700001147,
+          "error": null,
+          "eval_count": 108,
+          "tokens_per_second": 7.1873316093054385
+        },
+        {
+          "id": "api-docs-outdated-auth",
+          "expected": {
+            "category": "documentation",
+            "severity": "low",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "documentation",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 17244.169800000236,
+          "error": null,
+          "eval_count": 98,
+          "tokens_per_second": 7.179840648565262
+        },
+        {
+          "id": "slack-notifications-request",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 15586.121599999387,
+          "error": null,
+          "eval_count": 94,
+          "tokens_per_second": 7.290223244473526
+        },
+        {
+          "id": "bulk-import-request-vague",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [
+              "expected_behavior"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 14967.150000000402,
+          "error": null,
+          "eval_count": 92,
+          "tokens_per_second": 7.436436453185166
+        },
+        {
+          "id": "order-history-data-loss",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 19010.19769999948,
+          "error": null,
+          "eval_count": 113,
+          "tokens_per_second": 7.215155094866839
+        },
+        {
+          "id": "mobile-app-crashes-on-settings",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "priority"
+          ],
+          "latency_ms": 18457.35280000008,
+          "error": null,
+          "eval_count": 107,
+          "tokens_per_second": 7.247599960659756
+        }
+      ],
+      "cold_start_ms": 74377.76300000041
+    },
+    "gemma3:4b": {
+      "model": "gemma3:4b",
+      "metrics": {
+        "total": 12,
+        "valid_responses": 12,
+        "category_accuracy": 1.0,
+        "severity_accuracy": 0.3333333333333333,
+        "priority_accuracy": 0.5833333333333334,
+        "missing_information_accuracy": 0.6666666666666666,
+        "confidence_accuracy": 0.6666666666666666,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms_total": 127581.61649999602,
+        "latency_ms_average": 10631.801374999668,
+        "latency_ms_p50": 10744.496699999218,
+        "latency_ms_p95": 12521.30679999991,
+        "category_macro_f1": 1.0,
+        "severity_macro_f1": 0.3511904761904762,
+        "priority_macro_f1": 0.6011904761904762,
+        "missing_information_precision": 0.07142857142857142,
+        "missing_information_recall": 0.4,
+        "missing_information_f1": 0.12121212121212122,
+        "per_class": {
+          "category": {
+            "bug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "feature": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "documentation": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "configuration": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "performance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 3
+            },
+            "medium": {
+              "precision": 0.3333333333333333,
+              "recall": 0.25,
+              "f1": 0.28571428571428575,
+              "support": 4
+            },
+            "high": {
+              "precision": 0.2,
+              "recall": 0.5,
+              "f1": 0.28571428571428575,
+              "support": 2
+            },
+            "critical": {
+              "precision": 0.3333333333333333,
+              "recall": 0.3333333333333333,
+              "f1": 0.3333333333333333,
+              "support": 3
+            }
+          },
+          "priority": {
+            "low": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            },
+            "medium": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285715,
+              "support": 4
+            },
+            "high": {
+              "precision": 0.4,
+              "recall": 0.6666666666666666,
+              "f1": 0.5,
+              "support": 3
+            },
+            "urgent": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666,
+              "support": 3
+            }
+          },
+          "confidence": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "medium": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1": 0.8888888888888888,
+              "support": 9
+            }
+          }
+        },
+        "confusion_matrix": {
+          "category": {
+            "bug": {
+              "bug": 6,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "feature": {
+              "bug": 0,
+              "feature": 2,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "documentation": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 1,
+              "configuration": 0,
+              "performance": 0
+            },
+            "configuration": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 1,
+              "performance": 0
+            },
+            "performance": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "low": 1,
+              "medium": 2,
+              "high": 0,
+              "critical": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 1,
+              "high": 2,
+              "critical": 1
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 1
+            },
+            "critical": {
+              "low": 0,
+              "medium": 0,
+              "high": 2,
+              "critical": 1
+            }
+          },
+          "priority": {
+            "low": {
+              "low": 1,
+              "medium": 1,
+              "high": 0,
+              "urgent": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 2,
+              "high": 2,
+              "urgent": 0
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 2,
+              "urgent": 1
+            },
+            "urgent": {
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "urgent": 2
+            }
+          },
+          "confidence": {
+            "low": {
+              "low": 0,
+              "medium": 1,
+              "high": 0
+            },
+            "medium": {
+              "low": 1,
+              "medium": 0,
+              "high": 1
+            },
+            "high": {
+              "low": 0,
+              "medium": 1,
+              "high": 8
+            }
+          }
+        },
+        "confidence_calibration": {
+          "low": {
+            "cases": 1,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "medium": {
+            "cases": 2,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "high": {
+            "cases": 9,
+            "fully_correct": 2,
+            "accuracy": 0.2222222222222222
+          }
+        },
+        "errors_by_category": {
+          "bug": 5,
+          "performance": 1,
+          "configuration": 1,
+          "documentation": 1,
+          "feature": 2
+        }
+      },
+      "throughput": {
+        "tokens_per_second_p50": 9.16033855350017,
+        "tokens_per_second_p95": 9.75494947296109,
+        "tokens_per_second_mean": 9.245562185353554,
+        "measured_cases": 12
+      },
+      "cases": [
+        {
+          "id": "payment-webhook-signature-bypass",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 9690.705600000001,
+          "error": null,
+          "eval_count": 65,
+          "tokens_per_second": 9.739603460286316
+        },
+        {
+          "id": "checkout-fails-after-deploy",
+          "expected": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 10917.534899999737,
+          "error": null,
+          "eval_count": 77,
+          "tokens_per_second": 9.773705710674701
+        },
+        {
+          "id": "avatar-upload-fails-png",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 9687.832300000082,
+          "error": null,
+          "eval_count": 67,
+          "tokens_per_second": 9.715047506582307
+        },
+        {
+          "id": "export-button-does-nothing",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "steps_to_reproduce",
+              "environment"
+            ],
+            "confidence": "low"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "error_message",
+              "frequency",
+              "logs",
+              "percentage_affected",
+              "steps_to_reproduce"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 10755.956699998933,
+          "error": null,
+          "eval_count": 81,
+          "tokens_per_second": 9.172912457460619
+        },
+        {
+          "id": "dashboard-loads-in-12-seconds",
+          "expected": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 10456.977899999401,
+          "error": null,
+          "eval_count": 68,
+          "tokens_per_second": 9.14776464953972
+        },
+        {
+          "id": "reports-slow-no-metrics",
+          "expected": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "latency_observed",
+              "environment"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority",
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 8085.922899999787,
+          "error": null,
+          "eval_count": 59,
+          "tokens_per_second": 9.102808663899001
+        },
+        {
+          "id": "stripe-key-missing-in-staging",
+          "expected": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "configuration",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 11372.318100000484,
+          "error": null,
+          "eval_count": 76,
+          "tokens_per_second": 9.121193416946673
+        },
+        {
+          "id": "api-docs-outdated-auth",
+          "expected": {
+            "category": "documentation",
+            "severity": "low",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "documentation",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 9401.94369999881,
+          "error": null,
+          "eval_count": 66,
+          "tokens_per_second": 9.212286677986613
+        },
+        {
+          "id": "slack-notifications-request",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "affected_users",
+              "correlation_id",
+              "environment",
+              "error_message",
+              "frequency",
+              "latency_observed",
+              "logs",
+              "observability",
+              "percentage_affected",
+              "temporal_window"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "severity",
+            "priority",
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 11247.854499999448,
+          "error": null,
+          "eval_count": 87,
+          "tokens_per_second": 9.091874330649942
+        },
+        {
+          "id": "bulk-import-request-vague",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [
+              "expected_behavior"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [
+              "actual_behavior",
+              "affected_users",
+              "correlation_id",
+              "environment",
+              "error_message",
+              "expected_behavior",
+              "frequency",
+              "latency_observed",
+              "logs",
+              "observability",
+              "percentage_affected",
+              "steps_to_reproduce",
+              "temporal_window"
+            ],
+            "confidence": "low"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 13560.364599999957,
+          "error": null,
+          "eval_count": 106,
+          "tokens_per_second": 8.912255814700412
+        },
+        {
+          "id": "order-history-data-loss",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 11671.168599999874,
+          "error": null,
+          "eval_count": 72,
+          "tokens_per_second": 8.544644163634208
+        },
+        {
+          "id": "mobile-app-crashes-on-settings",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 10733.036699999502,
+          "error": null,
+          "eval_count": 72,
+          "tokens_per_second": 9.412649371882141
+        }
+      ],
+      "cold_start_ms": 53137.72320000135
+    },
+    "qwen3.5:4b": {
+      "model": "qwen3.5:4b",
+      "metrics": {
+        "total": 12,
+        "valid_responses": 12,
+        "category_accuracy": 1.0,
+        "severity_accuracy": 0.75,
+        "priority_accuracy": 0.75,
+        "missing_information_accuracy": 0.6666666666666666,
+        "confidence_accuracy": 0.75,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms_total": 297252.83270000183,
+        "latency_ms_average": 24771.06939166682,
+        "latency_ms_p50": 24624.096600000485,
+        "latency_ms_p95": 27516.103430000203,
+        "category_macro_f1": 1.0,
+        "severity_macro_f1": 0.7202380952380952,
+        "priority_macro_f1": 0.7559523809523809,
+        "missing_information_precision": 0.4,
+        "missing_information_recall": 0.4,
+        "missing_information_f1": 0.4000000000000001,
+        "per_class": {
+          "category": {
+            "bug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "feature": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "documentation": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "configuration": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "performance": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571,
+              "support": 3
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 4
+            },
+            "high": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "support": 2
+            },
+            "critical": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571,
+              "support": 3
+            }
+          },
+          "priority": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 4
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 3
+            },
+            "urgent": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "support": 3
+            }
+          },
+          "confidence": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "medium": {
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "f1": 0.4,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1": 0.8888888888888888,
+              "support": 9
+            }
+          }
+        },
+        "confusion_matrix": {
+          "category": {
+            "bug": {
+              "bug": 6,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "feature": {
+              "bug": 0,
+              "feature": 2,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 0
+            },
+            "documentation": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 1,
+              "configuration": 0,
+              "performance": 0
+            },
+            "configuration": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 1,
+              "performance": 0
+            },
+            "performance": {
+              "bug": 0,
+              "feature": 0,
+              "documentation": 0,
+              "configuration": 0,
+              "performance": 2
+            }
+          },
+          "severity": {
+            "low": {
+              "low": 3,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "medium": {
+              "low": 1,
+              "medium": 2,
+              "high": 1,
+              "critical": 0
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 1
+            },
+            "critical": {
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 3
+            }
+          },
+          "priority": {
+            "low": {
+              "low": 2,
+              "medium": 0,
+              "high": 0,
+              "urgent": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 3,
+              "high": 0,
+              "urgent": 1
+            },
+            "high": {
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "urgent": 2
+            },
+            "urgent": {
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "urgent": 3
+            }
+          },
+          "confidence": {
+            "low": {
+              "low": 0,
+              "medium": 1,
+              "high": 0
+            },
+            "medium": {
+              "low": 0,
+              "medium": 1,
+              "high": 1
+            },
+            "high": {
+              "low": 0,
+              "medium": 1,
+              "high": 8
+            }
+          }
+        },
+        "confidence_calibration": {
+          "low": {
+            "cases": 0,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "medium": {
+            "cases": 3,
+            "fully_correct": 0,
+            "accuracy": 0.0
+          },
+          "high": {
+            "cases": 9,
+            "fully_correct": 4,
+            "accuracy": 0.4444444444444444
+          }
+        },
+        "errors_by_category": {
+          "bug": 4,
+          "performance": 2,
+          "documentation": 1,
+          "feature": 1
+        }
+      },
+      "throughput": {
+        "tokens_per_second_p50": 8.368254721484924,
+        "tokens_per_second_p95": 8.890687484948106,
+        "tokens_per_second_mean": 8.385892556472532,
+        "measured_cases": 12
+      },
+      "cases": [
+        {
+          "id": "payment-webhook-signature-bypass",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 26879.799100001037,
+          "error": null,
+          "eval_count": 78,
+          "tokens_per_second": 8.345151172948443
+        },
+        {
+          "id": "checkout-fails-after-deploy",
+          "expected": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity"
+          ],
+          "latency_ms": 24610.707400001047,
+          "error": null,
+          "eval_count": 73,
+          "tokens_per_second": 8.45644018157483
+        },
+        {
+          "id": "avatar-upload-fails-png",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "severity",
+            "priority"
+          ],
+          "latency_ms": 23920.840599999792,
+          "error": null,
+          "eval_count": 71,
+          "tokens_per_second": 8.417730967233771
+        },
+        {
+          "id": "export-button-does-nothing",
+          "expected": {
+            "category": "bug",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "steps_to_reproduce",
+              "environment"
+            ],
+            "confidence": "low"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "low",
+            "priority": "medium",
+            "missing_information": [
+              "frequency",
+              "steps_to_reproduce"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "severity",
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 23219.178200000897,
+          "error": null,
+          "eval_count": 69,
+          "tokens_per_second": 8.323551150212232
+        },
+        {
+          "id": "dashboard-loads-in-12-seconds",
+          "expected": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "high",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "priority"
+          ],
+          "latency_ms": 22746.503599999414,
+          "error": null,
+          "eval_count": 61,
+          "tokens_per_second": 8.288555882191087
+        },
+        {
+          "id": "reports-slow-no-metrics",
+          "expected": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "latency_observed",
+              "environment"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "performance",
+            "severity": "medium",
+            "priority": "medium",
+            "missing_information": [
+              "latency_observed",
+              "percentage_affected"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information"
+          ],
+          "latency_ms": 26789.21690000061,
+          "error": null,
+          "eval_count": 104,
+          "tokens_per_second": 8.36117981392516
+        },
+        {
+          "id": "stripe-key-missing-in-staging",
+          "expected": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "configuration",
+            "severity": "medium",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 26618.038499998875,
+          "error": null,
+          "eval_count": 92,
+          "tokens_per_second": 8.43815447289142
+        },
+        {
+          "id": "api-docs-outdated-auth",
+          "expected": {
+            "category": "documentation",
+            "severity": "low",
+            "priority": "medium",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "documentation",
+            "severity": "low",
+            "priority": "medium",
+            "missing_information": [
+              "percentage_affected"
+            ],
+            "confidence": "medium"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 27469.06250000029,
+          "error": null,
+          "eval_count": 105,
+          "tokens_per_second": 8.320972067051503
+        },
+        {
+          "id": "slack-notifications-request",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 20890.447300000233,
+          "error": null,
+          "eval_count": 49,
+          "tokens_per_second": 8.375329629044685
+        },
+        {
+          "id": "bulk-import-request-vague",
+          "expected": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [
+              "expected_behavior"
+            ],
+            "confidence": "medium"
+          },
+          "actual": {
+            "category": "feature",
+            "severity": "low",
+            "priority": "low",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "missing_information",
+            "confidence"
+          ],
+          "latency_ms": 21897.954899999604,
+          "error": null,
+          "eval_count": 71,
+          "tokens_per_second": 8.864991424681536
+        },
+        {
+          "id": "order-history-data-loss",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [],
+          "latency_ms": 24637.485799999922,
+          "error": null,
+          "eval_count": 89,
+          "tokens_per_second": 8.922093780829469
+        },
+        {
+          "id": "mobile-app-crashes-on-settings",
+          "expected": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "high",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "actual": {
+            "category": "bug",
+            "severity": "critical",
+            "priority": "urgent",
+            "missing_information": [],
+            "confidence": "high"
+          },
+          "mismatches": [
+            "priority"
+          ],
+          "latency_ms": 27573.597900000095,
+          "error": null,
+          "eval_count": 88,
+          "tokens_per_second": 7.5165601350862525
+        }
+      ],
+      "cold_start_ms": 62351.56199999983
+    }
+  }
+}

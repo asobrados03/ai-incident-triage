@@ -20,7 +20,8 @@ Hay varios conjuntos con propósitos distintos:
 - `evaluation/data/incidents-holdout-v2.json`: 12 casos escritos después de los cambios y ejecutados una sola vez. Es la
   referencia más honesta de generalización de esta iteración.
 - `evaluation/data/incidents-holdout-v3.json`: 12 casos escritos y etiquetados con la rúbrica final, commiteados antes de
-  ejecutarse. Es la validación ciega del prompt con rúbrica; no se usó para ajustarlo.
+  ejecutarse. Es la validación ciega del prompt con rúbrica; no se usó para ajustarlo. Después se reutilizó para comparar
+  modelos pequeños, así que para esa decisión funciona como conjunto de selección y no como holdout ciego.
 
 `load_dataset` valida el fichero antes de puntuar: rechaza arrays vacíos, IDs duplicados y etiquetas que no tengan
 exactamente las cinco claves `category`, `severity`, `priority`, `missing_information` y `confidence`, con enums válidos
@@ -45,6 +46,9 @@ resumen legible (accuracy, macro-F1, calibración de confianza, errores por cate
 confusiones). En ambos casos el JSON de métricas permanece en `stdout` para poder redirigirlo. La salida se fuerza a
 UTF-8. Si rediriges desde PowerShell y aparecen acentos corruptos, ejecuta antes
 `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()` (y lo mismo para `$OutputEncoding`); en pantalla no hace falta.
+
+`evaluation.benchmark` es una herramienta aparte: compara varios modelos de Ollama con el mismo dataset y añade
+tokens por segundo. Sus comandos y su formato se detallan en [Regenerar los artefactos](#regenerar-los-artefactos).
 
 ## Resultados del baseline `FakeAnalyzer`
 
@@ -334,25 +338,96 @@ no vistos, pero 6/12 completos, un p50 de 37 s y los fallos de `missing_informat
 el default ni el contrato de despliegue. Promoverlo exigiría más datos, medir latencia en el hardware de destino y
 cerrar esos matices sin volver a ajustar sobre v3.
 
+## Comparación de modelos pequeños en el holdout v3
+
+Después de congelar la rúbrica, se compararon cuatro modelos pequeños con el 14b de referencia sobre los mismos 12
+casos de `incidents-holdout-v3.json`. Se usó el mismo prompt, la misma rúbrica, `temperature: 0`, `num_predict: 512` y
+`think: false`, en el mismo equipo (i7-1255U, 32 GB de RAM, inferencia al 100 % en CPU, contexto de 4096). Cada modelo
+se precargó con una llamada descartada para que la latencia no incluyera la carga de pesos. Artefacto:
+`evaluation/results/model-benchmark-holdout-v3.json` y su resumen `.txt`.
+
+| Modelo | Category | Severity | Priority | Missing info | Confidence | Macro-F1 cat / sev / prio | Casos completos |
+|---|---:|---:|---:|---:|---:|---|---:|
+| `qwen2.5:14b` | 1.000 | 0.833 | 0.833 | 0.750 | 0.833 | 1.000 / 0.792 / 0.829 | 6/12 |
+| `qwen3.5:4b` | 1.000 | 0.750 | 0.750 | 0.667 | 0.750 | 1.000 / 0.720 / 0.756 | 4/12 |
+| `qwen3:4b` | 1.000 | 0.667 | 0.833 | 0.750 | 0.750 | 1.000 / 0.654 / 0.852 | 4/12 |
+| `qwen2.5:3b` | 1.000 | 0.500 | 0.667 | 0.750 | 0.833 | 1.000 / 0.454 / 0.689 | 3/12 |
+| `gemma3:4b` | 1.000 | 0.333 | 0.583 | 0.667 | 0.667 | 1.000 / 0.351 / 0.601 | 2/12 |
+| `fake` (referencia) | 0.833 | 0.583 | 0.333 | 0.583 | 0.583 | 0.867 / 0.592 / 0.319 | 1/12 |
+
+| Modelo | Arranque en frío | p50 | p95 | Tokens/s p50 | Respuestas válidas |
+|---|---:|---:|---:|---:|---:|
+| `gemma3:4b` | 53 138 ms | 10 744 ms | 12 521 ms | 9.2 | 12/12 |
+| `qwen2.5:3b` | 46 146 ms | 12 883 ms | 15 835 ms | 11.0 | 12/12 |
+| `qwen3:4b` | 74 378 ms | 18 063 ms | 22 348 ms | 7.2 | 12/12 |
+| `qwen3.5:4b` | 62 352 ms | 24 624 ms | 27 516 ms | 8.4 | 12/12 |
+| `qwen2.5:14b` | no medido | 36 663 ms | 43 453 ms | no medido | 12/12 |
+
+El 14b se midió en la pasada de validación, sin precarga explícita y sin capturar tokens por segundo; su p50 y su p95
+no muestran un pico de carga, así que se compara con la latencia en caliente de los modelos pequeños. Los 12 casos
+fueron válidos y sin errores en los cinco modelos: el JSON estructurado no es el problema a este tamaño.
+
+La categoría queda en `1.000` en todos los modelos. La rúbrica hace el trabajo: una vez que el prompt enumera las
+reglas y los ejemplos, incluso un 3B sigue el contrato. Las diferencias aparecen donde el modelo tiene que **juzgar
+impacto**, no etiquetar:
+
+- **`gemma3:4b`** es el más rápido en caliente (10,7 s de mediana), pero su severidad (`0.333`) queda por debajo del
+  `fake` (`0.583`) y solo completa 2/12. Su prioridad (`0.583`) supera el `0.333` del baseline, pero la rapidez no
+  compensa la pérdida de calidad en el campo que decide la escalada. Descartado.
+- **`qwen2.5:3b`** baja a 12,9 s de mediana y 11,0 tokens/s, pero su severidad (`0.500`) también queda por debajo del
+  `fake`. Acierta el conjunto exacto de `missing_information` en 9 de 12, pero falla severidad y prioridad en los casos
+  de impacto real: exposición de webhooks, pérdida de datos y crash móvil. No sirve para sustituir al baseline, y menos
+  al 14b.
+- **`qwen3:4b`** iguala al 14b en prioridad (`0.833`, con macro-F1 `0.852`) y cuesta 18,1 s, pero su severidad baja a
+  `0.667` y su `missing_information_f1` es `0.000`: con precisión `1.00` y recall `0.00`, devuelve listas vacías en los
+  tres casos que sí pedían información. Para un flujo con revisión humana, no preguntar nada es un fallo de producto, no
+  un matiz.
+- **`qwen3.5:4b`** es el mejor compromiso: 4/12 completos, severidad `0.750` y `missing_information_f1` `0.400`, igual
+  que el 14b, con un p50 de 24,6 s. Falla tres casos que el 14b acierta (`checkout-fails-after-deploy` y
+  `avatar-upload-fails-png` por severidad, y la prioridad de `dashboard-loads-in-12-seconds`) y acierta uno que el 14b
+  falla (la severidad de `order-history-data-loss`). Es el único pequeño que no se hunde en severidad.
+
+Dos cautelas antes de decidir:
+
+- **Ruido de medición:** la inferencia cuantizada en CPU no es reproducible bit a bit aunque `temperature` sea 0. En
+  una primera pasada sin precarga, `qwen3.5:4b` dio 5/12 completos y severidad `0.833`; al repetir con precarga dio
+  4/12 y `0.750`. Es un caso de diferencia. Con 12 casos, un acierto mueve la accuracy unos ocho puntos, así que no se
+  leen diferencias de un caso como señal.
+- **Sesgo de selección:** v3 se usó primero para validar la rúbrica del 14b y ahora para elegir modelo. Para esta
+  decisión ya no es un holdout ciego, y las cifras favorecen ligeramente a los modelos que se probaron después de ver
+  los resultados del 14b. La comparación sirve para descartar candidatos y estimar coste, no como validación final.
+
+La decisión es **no cambiar los valores por defecto**: `FakeAnalyzer` sigue siendo el backend de la aplicación y
+`qwen2.5:14b` el `OLLAMA_MODEL` por defecto. Ningún modelo pequeño iguala los 6/12 del 14b, y los dos más rápidos
+empeoran la severidad respecto al baseline. Si en el futuro la latencia de 37 s es el cuello de botella, el candidato a
+promover es `qwen3.5:4b` —no `qwen2.5:3b` ni `gemma3:4b`—, y habría que validarlo en un holdout nuevo, no en v3.
+
+La primera llamada de cada modelo, la que carga los pesos, costó 46,1 s en el 3B y entre 53,1 y 74,4 s en los 4B.
+Ollama mantiene el modelo cargado cinco minutos por defecto, así que un servicio real pagaría ese coste tras cada
+periodo de inactividad salvo que se ajuste `keep_alive` o se mantenga el modelo precargado.
+
 ## Modelo utilizado y alcance de la comparación
 
-Se han medido dos modelos locales sobre el holdout v2, con el mismo prompt y el mismo equipo:
+Se han medido cinco modelos locales, con el mismo prompt y el mismo equipo:
 
-- `qwen3.5:4b` (Q4_K_M, 4.2B): artefacto `evaluation/results/ollama-vs-fake-holdout-v2.*`.
-- `qwen2.5:14b` (Q4_K_M, 14.8B): artefacto `evaluation/results/qwen2.5-14b-vs-fake-holdout-v2.*`.
+- `qwen3.5:4b` (Q4_K_M, 4.2B): `evaluation/results/ollama-vs-fake-holdout-v2.*` con el prompt mínimo y
+  `evaluation/results/model-benchmark-holdout-v3.*` con la rúbrica.
+- `qwen2.5:14b` (Q4_K_M, 14.8B): `evaluation/results/qwen2.5-14b-vs-fake-holdout-v2.*` con el prompt mínimo y
+  `evaluation/results/qwen2.5-14b-vs-fake-holdout-v3.*` con la rúbrica.
+- `qwen2.5:3b`, `qwen3:4b` y `gemma3:4b`: solo en `evaluation/results/model-benchmark-holdout-v3.*`, con la rúbrica.
 
-No hay benchmark versionado de otros modelos, así que este documento no publica comparativas entre `qwen2.5:7b`,
-`deepseek-r1` ni similares: serían cifras sin artefacto reproducible. Tampoco se comparan los dos modelos como si
-fueran una benchmark controlada: son ejecuciones separadas y en fechas distintas. La del 14b se hizo con la suspensión
-del equipo bloqueada para que la latencia no incluyera tiempo de suspensión. La rúbrica se validó solo con el 14b en el
-holdout v3; no hay medición del 4b con la rúbrica, así que no se extrapola su resultado.
+No hay artefacto de otros modelos (`qwen2.5:7b`, `llama3.2:3b`, `phi4-mini`, `deepseek-r1`…), así que este documento no
+publica sus cifras: serían estimaciones sin ejecución reproducible. Las mediciones de v2 son ejecuciones separadas y en
+fechas distintas; la del 14b se hizo con la suspensión del equipo bloqueada para que la latencia no incluyera tiempo de
+suspensión. El benchmark de modelos pequeños de v3 sí es una ejecución conjunta con el mismo prompt, dataset,
+temperatura y equipo, pero el 14b se midió en una pasada anterior y sin tokens por segundo.
 
-`OLLAMA_MODEL` acepta cualquier etiqueta instalada en Ollama. El valor por defecto es `qwen2.5:14b`, que está medido,
-pero no supera al baseline ni al 4b en el holdout v2 con el prompt mínimo. Con la rúbrica, el 14b supera al fake en el
-holdout v3 (6/12 casos completos frente a 1/12), aunque sigue sin justificar su promoción por latencia y por los fallos
-de `missing_information` y severidad. Para reproducir cada artefacto hay que fijar `OLLAMA_MODEL` al modelo
-correspondiente. Cambiar de modelo no cambia el contrato de la API, pero cualquier comparación nueva debe ejecutarse y
-guardar su propio artefacto.
+`OLLAMA_MODEL` acepta cualquier etiqueta instalada en Ollama. El valor por defecto es `qwen2.5:14b`: con la rúbrica es
+el que mejor calidad da en v3 (6/12 casos completos, la mejor severidad y prioridad), aunque cuesta ~37 s de mediana por
+caso. La comparación de modelos pequeños no cambia ese valor por defecto; para promover un modelo más rápido hace falta
+un holdout nuevo que no se haya usado para elegir y cerrar los fallos de severidad y `missing_information`. Para
+reproducir cada artefacto hay que fijar `OLLAMA_MODEL` al modelo correspondiente. Cambiar de modelo no cambia el
+contrato de la API, pero cualquier comparación nueva debe ejecutarse y guardar su propio artefacto.
 
 ## Regenerar los artefactos
 
@@ -387,6 +462,20 @@ python -m evaluation --backend fake --compare-with ollama `
   > evaluation/results/qwen2.5-14b-vs-fake-holdout-v3.json
 ```
 
+La comparación de modelos pequeños se regenera con el benchmark, que precarga cada modelo antes de medir:
+
+```powershell
+python -m evaluation.benchmark `
+  --dataset evaluation/data/incidents-holdout-v3.json `
+  --models qwen2.5:3b qwen3:4b gemma3:4b qwen3.5:4b `
+  --output evaluation/results/model-benchmark-holdout-v3.json `
+  --summary evaluation/results/model-benchmark-holdout-v3.txt
+```
+
+Cada modelo se carga con una llamada descartada y el JSON guarda esa latencia en `cold_start_ms`; con `--no-warmup` la
+carga entra en el primer caso. Además de las métricas del runner, el artefacto incluye tokens por segundo
+(`eval_count` / `eval_duration` de Ollama) y el detalle por caso con latencia y tokens.
+
 ## Limitaciones de la evaluación
 
 - **Calidad y cobertura del análisis:** la evaluación sigue basándose en conjuntos pequeños y etiquetados manualmente.
@@ -403,8 +492,14 @@ python -m evaluation --backend fake --compare-with ollama `
   experimental. Con el prompt mínimo, ni `qwen3.5:4b` ni `qwen2.5:14b` superaban al baseline en el holdout v2. Con la
   rúbrica explícita, el 14b acierta la categoría en 12/12 y supera al fake en el holdout v3 (6/12 completos frente a
   1/12), pero sigue con 37 s de mediana por caso y falla `missing_information` y severidad en casos de pérdida de datos
-  o impacto parcial. Promoverlo exigiría más datos, medir latencia en el hardware de destino y cerrar esos matices sin
-  volver a ajustar sobre el holdout v3.
+  o impacto parcial. Los modelos pequeños no cambian esa decisión: `qwen3.5:4b` es el único que mantiene la severidad
+  cerca del 14b con ~33 % menos latencia, pero queda por detrás en completos; `qwen2.5:3b` y `gemma3:4b` empeoran la
+  severidad incluso respecto al fake. Promover un modelo exigiría más datos, medir latencia en el hardware de destino y
+  cerrar esos matices sin volver a ajustar sobre el holdout v3.
+- **Ruido de medición y sesgo de selección:** la inferencia cuantizada en CPU no es reproducible bit a bit aunque
+  `temperature` sea 0; dos pasadas de los 4B sobre v3 difirieron en un caso de 12. Además, v3 validó la rúbrica del 14b
+  y después se usó para elegir modelo, así que para esa comparación es un conjunto de selección. Las cifras sirven para
+  descartar candidatos y estimar coste, no como validación final de un modelo promovido.
 - **Utilidad de la revisión humana:** `missing_information` se evalúa como conjunto y con micro-F1, pero una
   coincidencia de métricas no garantiza que las preguntas sean accionables. Conviene medir la utilidad de las preguntas,
   registrar feedback de las personas revisoras y recalibrar las propuestas a partir de las correcciones acumuladas.

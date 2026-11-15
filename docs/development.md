@@ -121,8 +121,8 @@ vacía. El comportamiento de autenticación, roles y revocación se detalla en
 
 ## Tests y validaciones
 
-La suite usa el backend determinista y no realiza llamadas a Ollama. Estado actual: **193 tests backend** (160 en
-`backend/tests` y 33 en `evaluation/tests`) y **37 tests frontend** (7 archivos).
+La suite usa el backend determinista y no realiza llamadas a Ollama. Estado actual: **205 tests Python** (161 en
+`backend/tests` y 44 en `evaluation/tests`) y **37 tests frontend** (7 archivos).
 
 ```powershell
 python -m pip install "ruff==0.17.4" "mypy==2.4.1"
@@ -226,7 +226,7 @@ GitHub Actions en `.github/workflows/ci.yml` separa dos jobs:
 backend/            API FastAPI por capas (api, domain, services, infrastructure, analyzers, security)
 backend/tests/      Suite de pytest del backend, junto al código que prueba
 frontend/           Aplicación Vite + React + TypeScript
-evaluation/         runner.py, data/ y results/ para la evaluación offline
+evaluation/         runner.py, benchmark.py, data/ y results/ para la evaluación offline
 evaluation/tests/   Suite de pytest de la evaluación offline
 scripts/            Utilidades, incluida demo.ps1
 docs/               Esta documentación

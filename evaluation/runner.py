@@ -313,8 +313,8 @@ def metrics_from_outcomes(outcomes: list[CaseOutcome]) -> EvaluationMetrics:
         error_rate=(total - len(valid_outcomes)) / denominator,
         latency_ms_total=sum(latencies),
         latency_ms_average=sum(latencies) / denominator,
-        latency_ms_p50=_percentile(latencies, 0.50),
-        latency_ms_p95=_percentile(latencies, 0.95),
+        latency_ms_p50=percentile(latencies, 0.50),
+        latency_ms_p95=percentile(latencies, 0.95),
         category_macro_f1=macro_f1["category"],
         severity_macro_f1=macro_f1["severity"],
         priority_macro_f1=macro_f1["priority"],
@@ -511,7 +511,8 @@ def _errors_by_category(outcomes: list[CaseOutcome]) -> dict[str, int]:
     return dict(counts)
 
 
-def _percentile(values: list[float], fraction: float) -> float:
+def percentile(values: list[float], fraction: float) -> float:
+    """Return a linearly interpolated percentile, or 0.0 for an empty list."""
     if not values:
         return 0.0
     ordered = sorted(values)
