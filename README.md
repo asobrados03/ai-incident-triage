@@ -50,7 +50,7 @@ npm test -- --run
 npm run build
 ```
 
-Estado actual: **193 tests backend** (160 en `backend/tests` y 33 en `evaluation/tests`) y **37 tests frontend** (7
+Estado actual: **205 tests Python** (161 en `backend/tests` y 44 en `evaluation/tests`) y **37 tests frontend** (7
 archivos). La suite no realiza llamadas a Ollama.
 
 ## Documentación
